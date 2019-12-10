@@ -16,20 +16,29 @@ As we already know we are using Apache2 in our VPS for using with our Get5-Web p
 [Apache2 Official Guide on mod_rewrite](https://httpd.apache.org/docs/current/mod/mod_rewrite.html)
 
 Go to main folder of Get5-Web installation folder. If you have used Script it is located in /var/www/get5-web
-1) Enable Rewrite Module of apache2 if not enabled 
+1) Enable Rewrite Module of apache2 if not enabled
+
 `a2enmod rewrite`
+
+
 `service apache2 restart`
 
 2) Going to Main Directory of Get5-Web Installation directory.
+
 `cd /var/www/get5-web`
 
 3) Create a new file called .htaccess
+
 `nano .htaccess`
 
 4) Add the following lines to the file and change the last line to the Web URL of the Demo Location path. For eg. here we have https://example.com/csgodemos/
 
+
 `Options +FollowSymLinks`
+
+
 `RewriteEngine On`
+
 
 `RedirectMatch ^/static/demos/(.*)$ https://example.com/csgodemos/$1`
 
