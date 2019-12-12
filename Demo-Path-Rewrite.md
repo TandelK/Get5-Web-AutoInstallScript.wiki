@@ -15,6 +15,20 @@ Both of the above URL are valid in our Rewrite Condition we are making below.
 As we already know we are using Apache2 in our VPS for using with our Get5-Web panel, we are going to first enable Apache2 Rewrite module which helps us in Rewrite URLs in so many ways. 
 [Apache2 Official Guide on mod_rewrite](https://httpd.apache.org/docs/current/mod/mod_rewrite.html)
 
+Make sure to change Apache configuration file located in `/etc/apache2/apache2.conf`and modify the line number 164 [different if file is modified before] saying 
+`<Directory /var/www/>
+	Options Indexes FollowSymLinks
+	AllowOverride none
+	Require all granted
+</Directory>`
+
+Change the AllowOverride from none to all
+`<Directory /var/www/>
+	Options Indexes FollowSymLinks
+	AllowOverride all
+	Require all granted
+</Directory>`
+
 Go to main folder of Get5-Web installation folder. If you have used Script it is located in /var/www/get5-web
 1) Enable Rewrite Module of apache2 if not enabled
 
